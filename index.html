@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>逆再生ゲーム</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="app-header">
+      <h1>🔁 逆再生ゲーム</h1>
+      <p class="lead">
+        逆再生された音声を真似して話し、もう一度逆再生すると元のフレーズに聞こえる…？
+        その不思議を体験するゲームツールです。
+      </p>
+    </header>
+
+    <!-- 共通のステータス表示 -->
+    <div id="status" class="status" role="status" aria-live="polite">マイクの準備ができたら録音できます。</div>
+
+    <!-- ステップ1: お題を作る -->
+    <section class="step" id="step1">
+      <h2><span class="step-num">1</span> お題を作る</h2>
+      <p class="hint">出題したいフレーズ（例:「こんにちは」）を録音して、逆再生を作ります。</p>
+
+      <div class="controls">
+        <button id="recOriginalBtn" class="btn btn-rec">● 元フレーズを録音</button>
+        <button id="playOriginalBtn" class="btn" disabled>▶ 元フレーズを再生</button>
+        <button id="reverseBtn" class="btn btn-primary" disabled>🔁 逆再生を生成</button>
+      </div>
+
+      <div class="controls">
+        <button id="playReversedBtn" class="btn" disabled>▶ 逆再生を聞く</button>
+        <label class="loop-label">
+          <input type="checkbox" id="loopReversed" checked> ループ再生（練習用）
+        </label>
+        <button id="stopReversedBtn" class="btn btn-ghost" disabled>■ 停止</button>
+      </div>
+    </section>
+
+    <!-- ステップ2: 真似して答え合わせ -->
+    <section class="step" id="step2">
+      <h2><span class="step-num">2</span> 真似して答え合わせ</h2>
+      <p class="hint">出題者は「逆再生を聞く」をよく聞いて、その音を真似して録音します。それをもう一度逆再生すると…？</p>
+
+      <div class="controls">
+        <button id="recMimicBtn" class="btn btn-rec" disabled>● 真似して録音</button>
+        <button id="playMimicBtn" class="btn" disabled>▶ 真似録音を再生</button>
+        <button id="revealBtn" class="btn btn-primary" disabled>🎉 逆再生して答え合わせ</button>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p>音声はすべてこの端末内（ブラウザのメモリ上）で処理され、どこにも送信・保存されません。</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
